@@ -3,5 +3,11 @@
   "installCommand": "npm ci",
   "buildCommand": "node scripts/bootstrap-mathverse.mjs && npm run build",
   "outputDirectory": "dist",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/"
+    }
+  ]
 }
