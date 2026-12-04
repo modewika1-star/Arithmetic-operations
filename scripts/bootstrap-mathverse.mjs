@@ -1,11 +1,11 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
 
 const root = process.cwd();
 const payloadDirectory = join(root, 'mathverse-payload');
 const chunks = readdirSync(payloadDirectory)
-  .filter((file) => /^part-\\d{3}\\.txt$/.test(file))
+  .filter((file) => file.startsWith('part-') && file.endsWith('.txt'))
   .sort((left, right) => left.localeCompare(right));
 
 if (chunks.length !== 42) {
