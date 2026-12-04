@@ -39,7 +39,6 @@ import {
   type Localized,
   type MathProblem,
 } from "./data/math-problems";
-import { evaluateArithmetic } from "./lib/math/arithmetic-engine";
 import {
   solveLinearEquation,
   solveQuadraticEquation,
@@ -534,8 +533,9 @@ function App() {
     );
   }
 
-  function runExpression() {
+  async function runExpression() {
     try {
+      const { evaluateArithmetic } = await import("./lib/math/arithmetic-engine");
       const value = evaluateArithmetic(expression);
       setCalcResult(new Intl.NumberFormat(locale === "ar" ? "ar-SA" : "en-US", { maximumFractionDigits: 10 }).format(value));
       setCalcError(false);
